@@ -16,19 +16,19 @@ dataset:
 
 # Compose: unisce i clean/mart dei dataset del repo a livello distretto.
 # Grano: anno × distretto (26 distretti, snapshot 2025).
-# Eseguire prima: toolkit run per i dataset singoli in datasets/.
+# I dataset di input sono dichiarati in `support:` e vengono costruiti
+# automaticamente se mancano (ensure).
 
 raw:
-  output_policy: overwrite
-  sources:
-    - name: civile_flussi
-      type: local_file
-      args:
-        path: "../../out/data/mart/civile_flussi/2025/mart_summary.parquet"
-        filename: civile_flussi.parquet
-      primary: true
+  enabled: false
 
 support:
+  # Input del compose: l'ensure lo costruisce prima del clean, così il compose
+  # è eseguibile anche da solo (batch/dispatch), non solo dopo run_all.
+  - type: dataset
+    name: civile_flussi
+    config: ../../datasets/civile-flussi/dataset.yml
+    years: [2025]
   - type: dataset
     name: penale_flussi
     config: ../../datasets/penale-flussi/dataset.yml
@@ -64,9 +64,6 @@ support:
 
 clean:
   sql: "sql/clean.sql"
-  read:
-    source: config_only
-    mode: latest
   required_columns:
     - anno
     - distretto
