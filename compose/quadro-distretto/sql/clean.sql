@@ -1,6 +1,6 @@
 -- Compose quadro-distretto: 7 dataset MG a livello distretto (snapshot 2025).
 --
--- raw_input = civile_flussi mart_summary (livello distretto) — la spina dorsale.
+-- support.civile_flussi = civile_flussi mart_summary (livello distretto) — la spina dorsale.
 -- support penale_flussi via .clean (si aggrega qui); gli altri via .mart.<tabella>.
 --
 -- NOTE DI GRAIN:
@@ -24,7 +24,7 @@ WITH civ AS (
         sopravvenuti_totali AS civ_sopravvenuti,
         definiti_totali AS civ_definiti,
         pendenti_finali_totali AS civ_pendenti
-    FROM raw_input
+    FROM read_parquet('{support.civile_flussi.mart.mart_summary}')
     WHERE livello_aggregazione = 'distretto'
       AND anno = 2025  -- snapshot: la spina definisce le righe del quadro
 ),
