@@ -8,8 +8,16 @@ SELECT
     cast_int("Anno") AS anno,
     normalize_string("Fonte") AS fonte,
     -- I fogli Giudici di Pace e Minorenni non hanno "Tipo ufficio": il nome
-    -- del foglio (__sheet_name) è il valore che lo script aggiungeva a mano.
-    COALESCE(normalize_string("Tipo ufficio"), normalize_string(__sheet_name)) AS tipo_ufficio,
+    -- del foglio è il valore che lo script aggiungeva a mano. Per i Minorenni
+    -- si preserva il valore storico "Tribunale per i Minorenni" (singolare),
+    -- non il nome del foglio "Tribunali per i Minorenni".
+    COALESCE(
+        normalize_string("Tipo ufficio"),
+        CASE normalize_string(__sheet_name)
+            WHEN 'Tribunali per i Minorenni' THEN 'Tribunale per i Minorenni'
+            ELSE normalize_string(__sheet_name)
+        END
+    ) AS tipo_ufficio,
     normalize_string("Distretto") AS distretto,
     CASE WHEN normalize_string("Sede") = 'Bolzano/Bozen' THEN 'Bolzano'
          ELSE normalize_string("Sede") END AS sede,
