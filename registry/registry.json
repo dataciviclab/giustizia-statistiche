@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "giustizia-statistiche",
   "source_repo": "dataciviclab/giustizia-statistiche",
-  "updated_at": "2026-12-06",
+  "updated_at": "2026-12-08",
   "gcs": {
     "clean": "year",
     "prefix": "giustizia-statistiche/"
@@ -174,7 +174,7 @@
         "durata_civile__mart_nazionale_trend"
       ],
       "last_run": {
-        "at": "2026-12-02T01:16:43.227152+00:00",
+        "at": "2026-12-08T12:53:03.078284+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -383,7 +383,7 @@
         "giustizia_civile_indicatori__mart_civile_trend"
       ],
       "last_run": {
-        "at": "2026-12-06T21:15:25.658299+00:00",
+        "at": "2026-12-08T12:53:09.198170+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -447,7 +447,7 @@
         "giustizia_penale_indicatori__mart_penale_trend"
       ],
       "last_run": {
-        "at": "2026-12-06T21:15:31.036601+00:00",
+        "at": "2026-12-08T12:53:17.143574+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
