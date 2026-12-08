@@ -15,7 +15,7 @@ Il clearance rate (rapporto tra definiti e iscritti) e il disposition time (temp
 
 ## Perimetro
 
-4 sheet unificati via script `scripts/unite_sheets_penali.py`:
+4 sheet unificati da `clean.read.sheet_name` (lista di fogli, `__sheet_name` come provenienza):
 | Sheet | Righe |
 |---|---|
 | Tribunali | 5.039 |
@@ -45,10 +45,11 @@ Mart aggregato per anno / distretto / tipo_ufficio con medie, min, max.
 ## Run
 
 ```bash
-TOOLKIT_ALLOW_SCRIPT_SOURCE=1 toolkit run all --config candidates/giustizia-penale-indicatori/dataset.yml --years 2025
+toolkit run all --config datasets/giustizia-penale-indicatori/dataset.yml --years 2025
 ```
 
-La variabile `TOOLKIT_ALLOW_SCRIPT_SOURCE=1` è necessaria per abilitare lo script Python che scarica e unisce i 4 sheet XLSX.
+Il RAW è il workbook originale; il CLEAN legge i 4 fogli via
+`clean.read.sheet_name`. Nessuna variabile d'ambiente necessaria.
 
 ## Stato
 

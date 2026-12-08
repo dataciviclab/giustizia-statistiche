@@ -2,7 +2,7 @@
 # Fonte: Ministero della Giustizia - Direzione Generale di Statistica e Analisi Organizzativa
 # URL: https://datiestatistiche.giustizia.it/page/it/clearance-rate-e-disposition-time-civile
 # File XLSX: Indicatori_Civili.xlsx (3 sheet: Tribunali e Corti d'Appello, Giudici di Pace, Tribunali per i Minorenni)
-# Script: unite_sheets_civili.py — scarica XLSX e unisce i 3 sheet in un unico CSV
+# Fonte nativa: http_file + clean.read.sheet_name (lista di 3 fogli concatenati)
 # Copertura: Tribunali/CA 2014-2025; GiP e Minorenni solo 2023-2025.
 
 root: "../../out"
@@ -21,24 +21,22 @@ dataset:
 raw:
   output_policy: overwrite
   sources:
-    - type: script
+    - type: http_file
       args:
-        command: "python scripts/unite_sheets_civili.py --output raw_input.csv"
-        output: "raw_input.csv"
-        filename: "raw_input.csv"
+        url: "https://datiestatistiche.giustizia.it/cmsresources/cms/documents/Indicatori_Civili.xlsx"
+        filename: "raw_input.xlsx"
       primary: true
 
 clean:
   read:
     source: auto
     mode: latest
-    delim: ","
-    encoding: "utf-8"
     header: true
     skip: 0
-    # Materia contiene virgole/virgolette (es. "R.D. ... n. 1.404, art.25 bis")
-    quote: "\""
-    escape: "\""
+    sheet_name:
+      - Tribunali e Corti d'Appello
+      - Giudici di Pace
+      - Tribunali per i Minorenni
   sql: "sql/clean.sql"
   required_columns: [anno, tipo_ufficio, sede, macromateria, materia, clearance_rate, disposition_time_gg]
   validate:

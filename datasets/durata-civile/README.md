@@ -9,7 +9,7 @@ Durata media dei procedimenti civili per materia, sede e anno. Due registri:
 
 - **Fonte**: Ministero della Giustizia — DG Statistica
 - **File**: `Durata_SICID_20142025.xlsx` + `Durata_SIECIC_20142025.xlsx`
-- **Script**: `scripts/unite_durata_civile.py` (richiede `TOOLKIT_ALLOW_SCRIPT_SOURCE=1`)
+- **Fonte nativa**: 2 `http_file` + `sheet_name` glob (`data`/`Data`) + `inject_column: registro`
 - **Copertura**: 2014–2025
 - **Grano**: anno × registro × livello × distretto × sede × materia
 

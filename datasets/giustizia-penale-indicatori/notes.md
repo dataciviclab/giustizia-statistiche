@@ -10,8 +10,8 @@
 
 - **Prima**: solo sheet Tribunali, 4.620 righe, 2014-2024, file `Indicatori_Penali_1.xlsx`
 - **Dopo**: 4 sheet unificati, **10.478 righe**, 2014-2025, file `Indicatori_Penali.xlsx`
-- Script: `scripts/unite_sheets_penali.py` — scarica il XLSX via `lab_connectors.http.download` e unisce i 4 sheet in CSV
-- Il run richiede `TOOLKIT_ALLOW_SCRIPT_SOURCE=1` (script source abilitato)
+- Fonte nativa: `type: http_file` per il workbook + `clean.read.sheet_name` con la lista dei 4 fogli
+- Nessuna variabile `TOOLKIT_ALLOW_SCRIPT_SOURCE` per questo dataset
 
 ## Cosa monitorare dopo il run
 
@@ -22,7 +22,7 @@
 
 ## Da fare
 
-- [x] Script unite_sheets_penali.py funzionante con download autonomo
+- [x] Fonte nativa http_file + `sheet_name` (lista), senza script
 - [x] Validazione 4 sheet unificati (10.478 righe)
 - [ ] Notebook `giustizia_penale_indicatori_v0.ipynb` con analisi esplorativa
 - [ ] Promozione da incubating a published in clean_catalog.json
