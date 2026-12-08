@@ -3,7 +3,7 @@
 # Fonte: Ministero della Giustizia - Direzione Generale di Statistica e Analisi Organizzativa
 # URL: https://datiestatistiche.giustizia.it/page/it/clearance-rate-e-disposition-time-penale
 # File XLSX: Indicatori_Penali.xlsx (4 sheet: Tribunali, Corti d'Appello, Giudici di Pace, Minorenni)
-# Script: unite_sheets_penali.py — scarica XLSX e unisce i 4 sheet in un unico CSV
+# Fonte nativa: http_file + clean.read.sheet_name (lista di 4 fogli concatenati)
 
 root: "../../out"
 schema_version: 1
@@ -21,21 +21,23 @@ dataset:
 raw:
   output_policy: overwrite
   sources:
-    - type: script
+    - type: http_file
       args:
-        command: "python scripts/unite_sheets_penali.py --output raw_input.csv"
-        output: "raw_input.csv"
-        filename: "raw_input.csv"
+        url: "https://datiestatistiche.giustizia.it/cmsresources/cms/documents/Indicatori_Penali.xlsx"
+        filename: "raw_input.xlsx"
       primary: true
 
 clean:
   read:
     source: auto
     mode: latest
-    delim: ","
-    encoding: "utf-8"
     header: true
     skip: 0
+    sheet_name:
+      - Tribunali
+      - Corti d'Appello
+      - Giudici di Pace
+      - Tribunale per i Minorenni
   read_mode: strict
   sql: "sql/clean.sql"
   required_columns: [anno, tipo_ufficio, distretto, sede, sezione, clearance_rate, disposition_time_gg]

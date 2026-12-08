@@ -7,14 +7,19 @@
 SELECT
     cast_int("Anno") AS anno,
     normalize_string("Fonte") AS fonte,
-    normalize_string("Tipo ufficio") AS tipo_ufficio,
+    -- I fogli Giudici di Pace e Minorenni non hanno "Tipo ufficio": il nome
+    -- del foglio (__sheet_name) è il valore che lo script aggiungeva a mano.
+    COALESCE(normalize_string("Tipo ufficio"), normalize_string(__sheet_name)) AS tipo_ufficio,
     normalize_string("Distretto") AS distretto,
     CASE WHEN normalize_string("Sede") = 'Bolzano/Bozen' THEN 'Bolzano'
          ELSE normalize_string("Sede") END AS sede,
     normalize_string("Macromateria") AS macromateria,
     normalize_string("Materia") AS materia,
-    cast_double("Clearance rate") AS clearance_rate,
+    -- "Tribunali e Corti d'Appello" e "Giudici di Pace" hanno il doppio spazio
+    -- nell'header ("Clearance  rate"): lo script lo normalizzava, qui si uniscono
+    -- le due colonne.
+    COALESCE(cast_double("Clearance rate"), cast_double("Clearance  rate")) AS clearance_rate,
     cast_double("Disposition time") AS disposition_time_gg
 FROM raw_input
 WHERE cast_int("Anno") IS NOT NULL
-  AND cast_double("Clearance rate") IS NOT NULL
+  AND COALESCE(cast_double("Clearance rate"), cast_double("Clearance  rate")) IS NOT NULL
