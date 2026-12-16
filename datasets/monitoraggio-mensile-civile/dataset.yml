@@ -12,10 +12,11 @@ dataset:
   source_id: "giustizia_statistiche"
   tags: [giustizia, statistiche-giudiziarie]
   category: giustizia
+  description: "Monitoraggio mensile dei flussi civili: iscritti e definiti per anno, mese, fonte, distretto, sede e materia (2019-2026)."
   years: [2025]
   time_coverage:
     start_year: 2019
-    end_year: 2025
+    end_year: 2026
 
 raw:
   output_policy: overwrite
@@ -35,6 +36,8 @@ clean:
     sheet_name: "DATA"
   sql: "sql/clean.sql"
   validate:
+    # grano: tutte le dimensioni della riga
+    primary_key: [anno, mese, fonte, tipo_ufficio, distretto, sede, materia]
     min_rows: 100000
     not_null:
       - anno
@@ -61,6 +64,7 @@ mart:
   validate:
     table_rules:
       monitoraggio_mensile_civile:
+        required_columns: [anno, mese, area, distretto, n_combinazioni, tot_iscritti, tot_definiti, clearance_rate_mensile]
         primary_key: ['anno', 'mese', 'area', 'distretto']
         min_rows: 1
 

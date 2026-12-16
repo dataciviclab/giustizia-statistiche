@@ -12,6 +12,7 @@ dataset:
   source_id: "giustizia_statistiche"
   tags: [giustizia, penale, durata, statistiche-giudiziarie]
   category: giustizia
+  description: "Durata media dei procedimenti penali per anno, dettaglio territoriale, ufficio, distretto, sede e sezione (2014-2025)."
   years: [2025]
   time_coverage:
     start_year: 2014
@@ -37,6 +38,8 @@ clean:
     header: true
   required_columns: [dettaglio_territoriale, ufficio, sezione_ufficio, anno, durata_media_gg]
   validate:
+    # grano: tutte le dimensioni della riga
+    primary_key: [dettaglio_territoriale, ufficio, distretto, sede, sezione_ufficio, anno]
     min_rows: 15000
     not_null:
       - anno
@@ -52,6 +55,7 @@ mart:
   validate:
     table_rules:
       durata_penale_medie:
+        required_columns: [anno, dettaglio_territoriale, ufficio, distretto, sede, sezione_ufficio, durata_media_gg]
         primary_key: [anno, dettaglio_territoriale, ufficio, distretto, sede, sezione_ufficio]
         min_rows: 10000
 

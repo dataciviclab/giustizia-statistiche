@@ -6,12 +6,12 @@ Ogni anno i tribunali italiani definiscono centinaia di migliaia di procedimenti
 
 ## Cosa contengono
 
-15 dataset, tutti dalla stessa fonte (`datiestatistiche.giustizia.it`), copertura **2014–2026** (salvo eccezioni indicate).
+17 dataset, tutti dalla stessa fonte (`datiestatistiche.giustizia.it`), copertura **2014–2026** (salvo eccezioni indicate).
 
 | Dataset | Righe | Periodo | Contenuto |
 |---|---|---|---|
 | `civile_flussi` | 123.203 | 2014–2025 | Sopravvenuti, definiti, pendenti per ufficio — civile |
-| `monitoraggio_mensile_civile` | 144.490 | 2019–2025 | Iscritti/definiti civili per mese, sede e materia |
+| `monitoraggio_mensile_civile` | 148.127 | 2019–2026 | Iscritti/definiti civili per mese, sede e materia |
 | `giustizia_civile_indicatori` | 76.799 | 2014–2025 | Clearance rate e disposition time civili (SICID/SIECIC) |
 | `durata_penale_classi` | 45.600 | 2014–2025 | Distribuzione procedimenti penali per classe di tempo |
 | `durata_civile` | 21.840 | 2014–2025 | Durata media civile per materia (ordinario + esecuzioni) |
@@ -25,6 +25,8 @@ Ogni anno i tribunali italiani definiscono centinaia di migliaia di procedimenti
 | `mediazione_civile` | 8.756 | 2024–2026 | Mediazione civile: flussi semestrali per organismo e natura |
 | `ucp_numero` | 700 | 2021–2025 | Unità casi procedimenti istituite per sede (riforma cartoline) |
 | `ucp_dettaglio` | 741 | 2021–2025 | Censimento organizzativo UCP: udienze gestite e personale |
+| `sorveglianza_esecuzione` | 11.148 | 2020–2025 | Provvedimenti di sorveglianza: esecuzione penale per ufficio e oggetto |
+| `sorveglianza_misure` | 45.411 | 2020–2025 | Provvedimenti di sorveglianza: misure per periodo, oggetto e natura |
 
 ## Esempi di domande
 

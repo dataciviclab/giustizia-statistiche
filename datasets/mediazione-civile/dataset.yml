@@ -15,6 +15,7 @@ dataset:
   source_id: "giustizia_statistiche"
   tags: [giustizia, civile, mediazione, alternative-disputa, statistiche-giudiziarie]
   category: giustizia
+  description: "Flussi di mediazione civile per anno, semestre, distretto, tipologia di organismo e natura della controversia: pendenti, iscritti, definiti e accordi (2024-2026)."
   years: [2026]
   time_coverage:
     start_year: 2024
@@ -38,8 +39,10 @@ clean:
     encoding: "utf-8"
     header: true
   sql: "sql/clean.sql"
-  required_columns: [anno, semestre, distretto, tipologia_organismo, natura, iscritti, totale_definiti, pendenti_finali]
+  required_columns: [anno, semestre, distretto, tipologia_organismo, natura, pendenti_iniziali, iscritti, mancata_comparizione, accordo_raggiunto, accordo_non_raggiunto, totale_definiti, pendenti_finali]
   validate:
+    # grano: tutte le dimensioni della riga
+    primary_key: [anno, semestre, distretto, tipologia_organismo, natura]
     min_rows: 8000
     not_null:
       - anno
@@ -60,9 +63,11 @@ mart:
   validate:
     table_rules:
       mediazione_civile:
+        required_columns: [anno, semestre, distretto, tipologia_organismo, natura, pendenti_iniziali, iscritti, mancata_comparizione, accordo_raggiunto, accordo_non_raggiunto, totale_definiti, pendenti_finali, tasso_accordo]
         primary_key: [anno, semestre, distretto, tipologia_organismo, natura]
         min_rows: 8000
       mart_nazionale_trend:
+        required_columns: [anno, semestre, tipologia_organismo, pendenti_iniziali, iscritti, mancata_comparizione, accordo_raggiunto, accordo_non_raggiunto, totale_definiti, pendenti_finali, tasso_accordo]
         primary_key: [anno, semestre, tipologia_organismo]
         min_rows: 10
 

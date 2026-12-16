@@ -14,6 +14,7 @@ dataset:
   source_id: "giustizia_statistiche"
   tags: [giustizia, penale, ucp, riforma-cartoline, statistiche-giudiziarie]
   category: giustizia
+  description: "Censimento organizzativo delle Unità di casi e procedimenti (UCP): udienze gestite, personale e tirocini per anno, sede, corte d'appello e identificativo UCP (2021-2025)."
   years: [2025]
   time_coverage:
     start_year: 2021
@@ -37,8 +38,10 @@ clean:
     encoding: "utf-8"
     header: true
   sql: "sql/clean.sql"
-  required_columns: [anno, sede, identificativo_ucp, us_num, supporto]
+  required_columns: [corte_appello, descrizione, sede, anno, identificativo_ucp, us_num, supporto, us_segreteria_del_pm, us_dibattimento_mod_21, us_definizione_affari_seriali_semplici, us_spese_di_giustizia, us_affari_civili, us_dibattimento_mod_21_bis, us_impugnazioni, us_esecuzione_penale, us_trattazione_giudizio_direttissimo, us_convalide_di_arresto, pr_pagg_spr_supp, pers_amm_ass, vpo_ass, tiroc_art73, tiroc_art37, borse_studio]
   validate:
+    # grano: tutte le dimensioni della riga
+    primary_key: [anno, sede, identificativo_ucp]
     min_rows: 700
     not_null:
       - anno
@@ -57,9 +60,11 @@ mart:
   validate:
     table_rules:
       ucp_dettaglio:
+        required_columns: [anno, corte_appello, descrizione, sede, identificativo_ucp, us_num, supporto, us_segreteria_del_pm, us_dibattimento_mod_21, us_definizione_affari_seriali_semplici, us_spese_di_giustizia, us_affari_civili, us_dibattimento_mod_21_bis, us_impugnazioni, us_esecuzione_penale, us_trattazione_giudizio_direttissimo, us_convalide_di_arresto, pr_pagg_spr_supp, pers_amm_ass, vpo_ass, tiroc_art73, tiroc_art37, borse_studio]
         primary_key: [anno, sede, identificativo_ucp]
         min_rows: 700
       mart_sintesi:
+        required_columns: [anno, corte_appello, sede, n_ucp, tot_us_gestite, tot_procuratori, tot_personale_amm, tot_vpo, tot_tirocini_art73, tot_borse_studio]
         primary_key: [anno, corte_appello, sede]
         min_rows: 600
 

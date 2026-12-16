@@ -14,6 +14,7 @@ dataset:
   source_id: "giustizia_statistiche"
   tags: [giustizia, spese-giustizia, statistiche-giudiziarie]
   category: giustizia
+  description: "Spese di giustizia a carico dell'erario: importi per anno, distretto, tipo di spesa e dettaglio (2014-2025)."
   # Chiave di snapshot per il run: il file contiene gia l'intera serie 2014-2025.
   years: [2025]
   time_coverage:
@@ -39,6 +40,8 @@ clean:
     sheet_name: "Dati"
   required_columns: [anno, distretto, tipo_spesa, dettaglio_tipo_spesa, importo]
   validate:
+    # grano: tutte le dimensioni della riga
+    primary_key: [anno, distretto, tipo_spesa, dettaglio_tipo_spesa]
     min_rows: 6000
     not_null:
       - anno
@@ -57,9 +60,11 @@ mart:
   validate:
     table_rules:
       spese_giustizia:
+        required_columns: [anno, distretto, tipo_spesa, n_voci, n_dettagli, importo_totale]
         primary_key: [anno, distretto, tipo_spesa]
         min_rows: 1000
       mart_nazionale_trend:
+        required_columns: [anno, tipo_spesa, importo_totale, quota_pct_anno]
         primary_key: [anno, tipo_spesa]
         min_rows: 40
 

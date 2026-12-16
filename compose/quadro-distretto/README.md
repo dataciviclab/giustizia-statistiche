@@ -31,6 +31,7 @@ toolkit run --config compose/quadro-distretto/dataset.yml
 - **Quota oltre 2 anni**: classi 'oltre 2 anni' + 'oltre 3 anni'; le sezioni con classificazione a 4 mesi non sono confrontabili → quota in sottostima
 - **PNRR**: i target riguardano il **cohort dei vecchi arretrati** (pendenti al 31/12/2022, iscritti dal 2017), NON la pendenza totale. Esposti: `pnrr_cohort_2026` (quanto del cohort è ancora vivo), `pnrr_cohort_baseline_2026` (dimensione iniziale), `pnrr_cohort_pct_residuo` (target ≤ 10%), `pnrr_sotto_target_2026`
 - Spese escluse le righe Nazionale/Interdistrettuale
+- **Penale**: la riga con `distretto` nullo di `penale_flussi` è la Corte Suprema di Cassazione (2025: 43.904 sopravvenuti, 40.815 definiti, 13.619 pendenti), esclusa dal quadro distrettuale. La somma dei 26 distretti è quindi inferiore al totale clean dell'anno di quella voce.
 - **Sorveglianza**: `sorv_stock_alternative` filtra `natura_misura='alternativa'`. Senza filtro lo stock include sostitutive (libertà controllata, semidetenzione, lavoro sostitutivo) e cautelari (arresti domiciliari), che non sono confrontabili con le misure alternative. `sorv_revoca_pct = revocate / concesse` (flusso annuo, non stock).
 
 ## Marts

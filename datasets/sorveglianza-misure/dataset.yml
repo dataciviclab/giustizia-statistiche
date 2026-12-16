@@ -14,6 +14,7 @@ dataset:
   source_id: "giustizia_statistiche"
   tags: [giustizia, penale, sorveglianza, misure-alternative, statistiche-giudiziarie]
   category: giustizia
+  description: "Provvedimenti di sorveglianza per anno, periodo/semestre, ufficio, distretto, sede, misura, oggetto e natura (2020-2025)."
   years: [2025]
   time_coverage:
     start_year: 2020
@@ -50,6 +51,8 @@ clean:
     - natura_misura
     - provvedimenti
   validate:
+    # grano: tutte le dimensioni della riga
+    primary_key: [anno, periodo_tipo, semestre, tipo_ufficio, distretto, sede, misura, oggetto, natura_misura]
     min_rows: 40000
     not_null:
       - anno
@@ -70,6 +73,7 @@ mart:
   validate:
     table_rules:
       sorveglianza_misure:
+        required_columns: [anno, distretto, misura, provvedimenti]
         primary_key: [anno, distretto, misura]
         min_rows: 500
 

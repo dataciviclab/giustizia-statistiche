@@ -13,6 +13,7 @@ dataset:
   source_id: "giustizia_statistiche"
   tags: [giustizia, civile, clearance-rate, disposition-time, statistiche-giudiziarie]
   category: giustizia
+  description: "Indicatori di efficienza civile: clearance rate e disposition time per anno, tipo di ufficio, distretto, sede, macromateria e materia (2014-2025)."
   years: [2025]
   time_coverage:
     start_year: 2014
@@ -40,6 +41,8 @@ clean:
   sql: "sql/clean.sql"
   required_columns: [anno, tipo_ufficio, sede, macromateria, materia, clearance_rate, disposition_time_gg]
   validate:
+    # grano: tutte le dimensioni della riga
+    primary_key: [anno, fonte, tipo_ufficio, distretto, sede, macromateria, materia]
     min_rows: 70000
     not_null:
       - anno
@@ -58,9 +61,11 @@ mart:
   validate:
     table_rules:
       giustizia_civile_indicatori:
+        required_columns: [anno, distretto, tipo_ufficio, num_sedi, clearance_rate_medio, disposition_time_medio, clearance_rate_min, clearance_rate_max, disposition_time_min_gg, disposition_time_max_gg]
         primary_key: [anno, distretto, tipo_ufficio]
         min_rows: 20
       mart_civile_trend:
+        required_columns: [distretto, tipo_ufficio, first_year, last_year, years_observed, first_cr, last_cr, delta_cr_abs, delta_cr_pct, cagr_cr_pct, first_dt, last_dt, delta_dt_abs]
         primary_key: [distretto, tipo_ufficio]
         min_rows: 10
 

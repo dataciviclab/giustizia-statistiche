@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "giustizia-statistiche",
   "source_repo": "dataciviclab/giustizia-statistiche",
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-16",
   "gcs": {
     "clean": "year",
     "prefix": "giustizia-statistiche/"
@@ -11,6 +11,7 @@
     {
       "slug": "civile_flussi",
       "name": "Civile Flussi",
+      "description": "Flussi civili per ufficio giudiziario: sopravvenuti, definiti, definiti con sentenza e pendenti finali per anno, distretto, sede e materia (2014-2025).",
       "source_id": "giustizia_statistiche",
       "tags": [
         "giustizia",
@@ -91,7 +92,7 @@
         "civile_flussi__mart_summary"
       ],
       "last_run": {
-        "at": "2026-12-06T21:15:08.080740+00:00",
+        "at": "2026-12-16T10:41:58.383881+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -99,6 +100,7 @@
     {
       "slug": "durata_civile",
       "name": "Durata Civile",
+      "description": "Durata media dei procedimenti civili (SICID e SIECIC) per anno, distretto, sede, registro e materia, con definiti e durata media in giorni (2014-2025).",
       "source_id": "giustizia_statistiche",
       "tags": [
         "giustizia",
@@ -174,7 +176,7 @@
         "durata_civile__mart_nazionale_trend"
       ],
       "last_run": {
-        "at": "2026-12-08T12:53:03.078284+00:00",
+        "at": "2026-12-16T10:42:23.594134+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -182,6 +184,7 @@
     {
       "slug": "durata_penale_classi",
       "name": "Durata Penale Classi",
+      "description": "Procedimenti penali definiti per anno, ufficio, distretto, sede, sezione e classe di durata (2014-2025).",
       "source_id": "giustizia_statistiche",
       "tags": [
         "giustizia",
@@ -241,7 +244,7 @@
         "durata_penale_classi__mart_classi_sintesi"
       ],
       "last_run": {
-        "at": "2026-12-06T21:15:33.235694+00:00",
+        "at": "2026-12-16T10:42:29.069555+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -249,6 +252,7 @@
     {
       "slug": "durata_penale_medie",
       "name": "Durata Penale Medie",
+      "description": "Durata media dei procedimenti penali per anno, dettaglio territoriale, ufficio, distretto, sede e sezione (2014-2025).",
       "source_id": "giustizia_statistiche",
       "tags": [
         "giustizia",
@@ -306,7 +310,7 @@
         "durata_penale_medie__durata_penale_medie"
       ],
       "last_run": {
-        "at": "2026-12-02T01:16:52.769425+00:00",
+        "at": "2026-12-16T10:42:32.691319+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -314,6 +318,7 @@
     {
       "slug": "giustizia_civile_indicatori",
       "name": "Giustizia Civile Indicatori",
+      "description": "Indicatori di efficienza civile: clearance rate e disposition time per anno, tipo di ufficio, distretto, sede, macromateria e materia (2014-2025).",
       "source_id": "giustizia_statistiche",
       "tags": [
         "giustizia",
@@ -383,7 +388,7 @@
         "giustizia_civile_indicatori__mart_civile_trend"
       ],
       "last_run": {
-        "at": "2026-12-08T12:53:09.198170+00:00",
+        "at": "2026-12-16T10:42:34.956805+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -391,6 +396,7 @@
     {
       "slug": "giustizia_penale_indicatori",
       "name": "Giustizia Penale Indicatori",
+      "description": "Indicatori di efficienza penale: clearance rate e disposition time per anno, tipo di ufficio, distretto, sede e sezione (2014-2025).",
       "source_id": "giustizia_statistiche",
       "tags": [
         "giustizia",
@@ -447,7 +453,7 @@
         "giustizia_penale_indicatori__mart_penale_trend"
       ],
       "last_run": {
-        "at": "2026-12-08T12:53:17.143574+00:00",
+        "at": "2026-12-16T10:42:47.167164+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -455,6 +461,7 @@
     {
       "slug": "intercettazioni",
       "name": "Intercettazioni",
+      "description": "Bersagli delle intercettazioni per anno, tipo di ufficio, distretto e tipologia di intercettazione (2014-2025).",
       "source_id": "giustizia_statistiche",
       "tags": [
         "giustizia",
@@ -500,7 +507,7 @@
         "intercettazioni__intercettazioni"
       ],
       "last_run": {
-        "at": "2026-12-02T01:17:02.990263+00:00",
+        "at": "2026-12-16T10:42:49.602189+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -508,6 +515,7 @@
     {
       "slug": "mediazione_civile",
       "name": "Mediazione Civile",
+      "description": "Flussi di mediazione civile per anno, semestre, distretto, tipologia di organismo e natura della controversia: pendenti, iscritti, definiti e accordi (2024-2026).",
       "source_id": "giustizia_statistiche",
       "tags": [
         "giustizia",
@@ -592,7 +600,7 @@
         "mediazione_civile__mart_nazionale_trend"
       ],
       "last_run": {
-        "at": "2026-12-02T01:17:04.033462+00:00",
+        "at": "2026-12-16T10:44:19.418464+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -600,6 +608,7 @@
     {
       "slug": "monitoraggio_mensile_civile",
       "name": "Monitoraggio Mensile Civile",
+      "description": "Monitoraggio mensile dei flussi civili: iscritti e definiti per anno, mese, fonte, distretto, sede e materia (2019-2026).",
       "source_id": "giustizia_statistiche",
       "tags": [
         "giustizia",
@@ -608,7 +617,7 @@
       "category": "giustizia",
       "period": {
         "start": 2019,
-        "end": 2025
+        "end": 2026
       },
       "partitions": {
         "2025": 148127
@@ -676,7 +685,7 @@
         "monitoraggio_mensile_civile__monitoraggio_mensile_civile"
       ],
       "last_run": {
-        "at": "2026-12-02T01:17:06.393814+00:00",
+        "at": "2026-12-16T10:42:52.719866+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -684,6 +693,7 @@
     {
       "slug": "monitoraggio_occ",
       "name": "Monitoraggio Occ",
+      "description": "Procedimenti di sovraindebitamento (OCC) per anno, macro area, distretto e tipologia: pendenti, iscritti, definiti e chiusure (2024-2025).",
       "source_id": "giustizia_statistiche",
       "tags": [
         "giustizia",
@@ -793,7 +803,7 @@
         "monitoraggio_occ__mart_nazionale_trend"
       ],
       "last_run": {
-        "at": "2026-12-02T01:17:25.329955+00:00",
+        "at": "2026-12-16T10:44:23.104637+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -801,6 +811,7 @@
     {
       "slug": "monitoraggio_pnrr_giustizia",
       "name": "Monitoraggio Pnrr Giustizia",
+      "description": "Monitoraggio PNRR giustizia: definiti, pendenti e arretrato per anno, periodo, materia, tipo di ufficio, distretto e sede, con obiettivi 2024/2026 (2019-2026).",
       "source_id": "giustizia_statistiche",
       "tags": [
         "giustizia",
@@ -901,7 +912,7 @@
         "monitoraggio_pnrr_giustizia__mart_nazionale_trend"
       ],
       "last_run": {
-        "at": "2026-12-06T21:15:38.145664+00:00",
+        "at": "2026-12-16T10:44:24.195322+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -909,6 +920,7 @@
     {
       "slug": "penale_flussi",
       "name": "Penale Flussi",
+      "description": "Flussi penali per ufficio giudiziario: sopravvenuti, definiti e pendenti finali per anno, tipo di ufficio, sezione, distretto e sede (2014-2025).",
       "source_id": "giustizia_statistiche",
       "tags": [
         "giustizia",
@@ -969,7 +981,7 @@
         "penale_flussi__penale_flussi"
       ],
       "last_run": {
-        "at": "2026-12-06T21:15:23.220761+00:00",
+        "at": "2026-12-16T10:43:23.682767+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -1107,7 +1119,7 @@
         "quadro_distretto__mart_nazionale"
       ],
       "last_run": {
-        "at": "2026-12-06T21:15:44.352555+00:00",
+        "at": "2026-12-16T10:44:28.982001+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -1115,6 +1127,7 @@
     {
       "slug": "sorveglianza_esecuzione",
       "name": "Sorveglianza Esecuzione",
+      "description": "Provvedimenti di sorveglianza in materia di esecuzione penale per anno, tipologia, ufficio, distretto, sede, oggetto e natura della misura (2020-2025).",
       "source_id": "giustizia_statistiche",
       "tags": [
         "giustizia",
@@ -1179,7 +1192,7 @@
         "sorveglianza_esecuzione__sorveglianza_esecuzione"
       ],
       "last_run": {
-        "at": "2026-12-06T21:15:42.792634+00:00",
+        "at": "2026-12-16T10:43:27.383824+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -1187,6 +1200,7 @@
     {
       "slug": "sorveglianza_misure",
       "name": "Sorveglianza Misure",
+      "description": "Provvedimenti di sorveglianza per anno, periodo/semestre, ufficio, distretto, sede, misura, oggetto e natura (2020-2025).",
       "source_id": "giustizia_statistiche",
       "tags": [
         "giustizia",
@@ -1260,7 +1274,7 @@
         "sorveglianza_misure__sorveglianza_misure"
       ],
       "last_run": {
-        "at": "2026-12-06T21:15:40.428734+00:00",
+        "at": "2026-12-16T10:43:29.361256+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -1268,6 +1282,7 @@
     {
       "slug": "spese_giustizia",
       "name": "Spese Giustizia",
+      "description": "Spese di giustizia a carico dell'erario: importi per anno, distretto, tipo di spesa e dettaglio (2014-2025).",
       "source_id": "giustizia_statistiche",
       "tags": [
         "giustizia",
@@ -1315,7 +1330,7 @@
         "spese_giustizia__mart_nazionale_trend"
       ],
       "last_run": {
-        "at": "2026-12-06T21:15:36.777303+00:00",
+        "at": "2026-12-16T10:43:31.463058+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -1323,6 +1338,7 @@
     {
       "slug": "ucp_dettaglio",
       "name": "Ucp Dettaglio",
+      "description": "Censimento organizzativo delle Unità di casi e procedimenti (UCP): udienze gestite, personale e tirocini per anno, sede, corte d'appello e identificativo UCP (2021-2025).",
       "source_id": "giustizia_statistiche",
       "tags": [
         "giustizia",
@@ -1462,7 +1478,7 @@
         "ucp_dettaglio__mart_sintesi"
       ],
       "last_run": {
-        "at": "2026-12-02T01:17:38.877340+00:00",
+        "at": "2026-12-16T10:44:26.709936+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -1470,6 +1486,7 @@
     {
       "slug": "ucp_numero",
       "name": "Ucp Numero",
+      "description": "Numero di Unità di casi e procedimenti (UCP) istituite per anno, ufficio, corte d'appello e sede (2021-2025).",
       "source_id": "giustizia_statistiche",
       "tags": [
         "giustizia",
@@ -1525,7 +1542,7 @@
         "ucp_numero__mart_nazionale_trend"
       ],
       "last_run": {
-        "at": "2026-12-02T01:17:41.375036+00:00",
+        "at": "2026-12-16T10:43:34.956867+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -1779,7 +1796,10 @@
       "dataset": "quadro_distretto",
       "table": "mart_nazionale",
       "layout": "year",
-      "year": 2025
+      "year": 2025,
+      "primary_key": [
+        "anno"
+      ]
     },
     {
       "slug": "quadro_distretto__mart_quadro",
