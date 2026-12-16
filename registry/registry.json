@@ -92,7 +92,7 @@
         "civile_flussi__mart_summary"
       ],
       "last_run": {
-        "at": "2026-12-16T10:41:58.383881+00:00",
+        "at": "2026-12-16T11:26:22.521367+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -176,7 +176,7 @@
         "durata_civile__mart_nazionale_trend"
       ],
       "last_run": {
-        "at": "2026-12-16T10:42:23.594134+00:00",
+        "at": "2026-12-16T11:26:32.499711+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -244,7 +244,7 @@
         "durata_penale_classi__mart_classi_sintesi"
       ],
       "last_run": {
-        "at": "2026-12-16T10:42:29.069555+00:00",
+        "at": "2026-12-16T11:26:37.985805+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -310,7 +310,7 @@
         "durata_penale_medie__durata_penale_medie"
       ],
       "last_run": {
-        "at": "2026-12-16T10:42:32.691319+00:00",
+        "at": "2026-12-16T11:26:41.687351+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -388,7 +388,7 @@
         "giustizia_civile_indicatori__mart_civile_trend"
       ],
       "last_run": {
-        "at": "2026-12-16T10:42:34.956805+00:00",
+        "at": "2026-12-16T11:26:44.817521+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -453,7 +453,7 @@
         "giustizia_penale_indicatori__mart_penale_trend"
       ],
       "last_run": {
-        "at": "2026-12-16T10:42:47.167164+00:00",
+        "at": "2026-12-16T11:26:50.324562+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -507,7 +507,7 @@
         "intercettazioni__intercettazioni"
       ],
       "last_run": {
-        "at": "2026-12-16T10:42:49.602189+00:00",
+        "at": "2026-12-16T11:26:52.221450+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -600,7 +600,7 @@
         "mediazione_civile__mart_nazionale_trend"
       ],
       "last_run": {
-        "at": "2026-12-16T10:44:19.418464+00:00",
+        "at": "2026-12-16T11:26:53.394913+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -685,7 +685,7 @@
         "monitoraggio_mensile_civile__monitoraggio_mensile_civile"
       ],
       "last_run": {
-        "at": "2026-12-16T10:42:52.719866+00:00",
+        "at": "2026-12-16T11:26:56.017377+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -803,7 +803,7 @@
         "monitoraggio_occ__mart_nazionale_trend"
       ],
       "last_run": {
-        "at": "2026-12-16T10:44:23.104637+00:00",
+        "at": "2026-12-16T11:27:17.050131+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -912,7 +912,7 @@
         "monitoraggio_pnrr_giustizia__mart_nazionale_trend"
       ],
       "last_run": {
-        "at": "2026-12-16T10:44:24.195322+00:00",
+        "at": "2026-12-16T11:27:17.851140+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -981,7 +981,7 @@
         "penale_flussi__penale_flussi"
       ],
       "last_run": {
-        "at": "2026-12-16T10:43:23.682767+00:00",
+        "at": "2026-12-16T11:27:20.092345+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -1119,7 +1119,7 @@
         "quadro_distretto__mart_nazionale"
       ],
       "last_run": {
-        "at": "2026-12-16T10:44:28.982001+00:00",
+        "at": "2026-12-16T11:26:21.656281+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -1192,7 +1192,7 @@
         "sorveglianza_esecuzione__sorveglianza_esecuzione"
       ],
       "last_run": {
-        "at": "2026-12-16T10:43:27.383824+00:00",
+        "at": "2026-12-16T11:27:23.261749+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -1274,7 +1274,7 @@
         "sorveglianza_misure__sorveglianza_misure"
       ],
       "last_run": {
-        "at": "2026-12-16T10:43:29.361256+00:00",
+        "at": "2026-12-16T11:27:25.855570+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -1330,7 +1330,7 @@
         "spese_giustizia__mart_nazionale_trend"
       ],
       "last_run": {
-        "at": "2026-12-16T10:43:31.463058+00:00",
+        "at": "2026-12-16T11:27:27.782310+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -1478,7 +1478,7 @@
         "ucp_dettaglio__mart_sintesi"
       ],
       "last_run": {
-        "at": "2026-12-16T10:44:26.709936+00:00",
+        "at": "2026-12-16T11:27:29.153842+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -1542,7 +1542,7 @@
         "ucp_numero__mart_nazionale_trend"
       ],
       "last_run": {
-        "at": "2026-12-16T10:43:34.956867+00:00",
+        "at": "2026-12-16T11:27:31.835430+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
