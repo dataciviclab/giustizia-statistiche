@@ -14,6 +14,7 @@ dataset:
   source_id: "giustizia_statistiche"
   tags: [giustizia, pnrr, pendenti, arretrato, statistiche-giudiziarie]
   category: giustizia
+  description: "Monitoraggio PNRR giustizia: definiti, pendenti e arretrato per anno, periodo, materia, tipo di ufficio, distretto e sede, con obiettivi 2024/2026 (2019-2026)."
   years: [2026]
   time_coverage:
     start_year: 2019
@@ -37,8 +38,10 @@ clean:
     encoding: "utf-8"
     header: true
   sql: "sql/clean.sql"
-  required_columns: [materia, anno, periodo, tipo_ufficio, definiti, pendenti_fine_periodo]
+  required_columns: [materia, anno, periodo, tipo_ufficio, ripartizione, distretto, sede, definiti, pendenti_fine_periodo, pendenti_20191231, arretrato, baseline_obiettivo_2024, pendenti_obiettivo_2024, baseline_obiettivo_2026, pendenti_obiettivo_2026]
   validate:
+    # grano: tutte le dimensioni della riga
+    primary_key: [materia, anno, periodo, tipo_ufficio, ripartizione, distretto, sede]
     min_rows: 2700
     not_null:
       - materia
@@ -58,10 +61,12 @@ mart:
   validate:
     table_rules:
       monitoraggio_pnrr_giustizia:
+        required_columns: [anno, periodo, materia, tipo_ufficio, ripartizione, distretto, sede, definiti, pendenti_fine_periodo, pendenti_20191231, arretrato, delta_pendenti_dal_2019, baseline_obiettivo_2024, pendenti_obiettivo_2024, baseline_obiettivo_2026, pendenti_obiettivo_2026]
         # Sede mancante solo per Cassazione (righe nazionali)
         primary_key: [anno, periodo, materia, tipo_ufficio, distretto, sede]
         min_rows: 2700
       mart_nazionale_trend:
+        required_columns: [anno, periodo, materia, tipo_ufficio, definiti, pendenti_fine_periodo, pendenti_20191231_riferimento, rapporto_definiti_pendenti]
         primary_key: [anno, periodo, materia, tipo_ufficio]
         min_rows: 40
 

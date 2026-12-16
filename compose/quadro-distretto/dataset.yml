@@ -64,24 +64,10 @@ support:
 
 clean:
   sql: "sql/clean.sql"
-  required_columns:
-    - anno
-    - distretto
-    - civ_sopravvenuti
-    - civ_definiti
-    - civ_pendenti
-    - pen_definiti
-    - civ_clearance
-    - pen_clearance
-    - quota_penale_oltre_2anni
-    - spesa_totale
-    - pnrr_pendenti
-    - pnrr_cohort_2026
-    - pnrr_cohort_baseline_2026
-    - sorv_concesse
-    - sorv_revocate
-    - sorv_stock_alternative
+  required_columns: [anno, distretto, civ_sopravvenuti, civ_definiti, civ_pendenti, pen_sopravvenuti, pen_definiti, pen_pendenti, civ_clearance, civ_disposition_gg, pen_clearance, pen_disposition_gg, quota_penale_oltre_2anni, spesa_totale, pnrr_pendenti, pnrr_cohort_2026, pnrr_cohort_baseline_2026, sorv_concesse, sorv_revocate, sorv_revoca_pct, sorv_stock_alternative]
   validate:
+    # una riga = anno x distretto (snapshot 2025, 26 distretti)
+    primary_key: [anno, distretto]
     not_null:
       - anno
       - distretto
@@ -99,9 +85,12 @@ mart:
   validate:
     table_rules:
       mart_quadro:
+        required_columns: [anno, distretto, civ_sopravvenuti, civ_definiti, civ_pendenti, pen_sopravvenuti, pen_definiti, pen_pendenti, civ_clearance, civ_disposition_gg, pen_clearance, pen_disposition_gg, quota_penale_oltre_2anni, spesa_totale, euro_per_procedimento_civ, pnrr_pendenti, pnrr_cohort_2026, pnrr_cohort_baseline_2026, pnrr_cohort_pct_residuo, pnrr_sotto_target_2026, sorv_concesse, sorv_revocate, sorv_revoca_pct, sorv_stock_alternative]
         primary_key: [anno, distretto]
         min_rows: 25
       mart_nazionale:
+        required_columns: [anno, distretto, civ_sopravvenuti, civ_definiti, civ_pendenti, pen_sopravvenuti, pen_definiti, pen_pendenti, civ_clearance, civ_disposition_gg, pen_clearance, pen_disposition_gg, quota_penale_oltre_2anni, spesa_totale, euro_per_procedimento_civ, pnrr_pendenti, pnrr_cohort_2026, pnrr_cohort_baseline_2026, pnrr_cohort_pct_residuo]
+        primary_key: [anno]
         min_rows: 1
 
 duckdb:

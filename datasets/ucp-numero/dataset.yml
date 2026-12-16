@@ -14,6 +14,7 @@ dataset:
   source_id: "giustizia_statistiche"
   tags: [giustizia, penale, ucp, riforma-cartoline, statistiche-giudiziarie]
   category: giustizia
+  description: "Numero di Unità di casi e procedimenti (UCP) istituite per anno, ufficio, corte d'appello e sede (2021-2025)."
   years: [2025]
   time_coverage:
     start_year: 2021
@@ -39,6 +40,8 @@ clean:
     header: true
   required_columns: [ufficio, corte_appello, sede, anno, stato, num_ucp_istituiti]
   validate:
+    # grano: tutte le dimensioni della riga
+    primary_key: [anno, ufficio, sede]
     min_rows: 600
     not_null:
       - anno
@@ -57,9 +60,11 @@ mart:
   validate:
     table_rules:
       ucp_numero:
+        required_columns: [anno, ufficio, corte_appello, sede, stato, num_ucp_istituiti]
         primary_key: [anno, ufficio, sede]
         min_rows: 600
       mart_nazionale_trend:
+        required_columns: [anno, ufficio, ucp_istituiti, sedi_con_ucp]
         primary_key: [anno]
         min_rows: 5
 

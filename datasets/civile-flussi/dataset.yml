@@ -6,6 +6,7 @@ dataset:
   source_id: "giustizia_statistiche"
   tags: [giustizia, statistiche-giudiziarie]
   category: giustizia
+  description: "Flussi civili per ufficio giudiziario: sopravvenuti, definiti, definiti con sentenza e pendenti finali per anno, distretto, sede e materia (2014-2025)."
   # Chiave di snapshot per il run: il file contiene gia l'intera serie 2014-2025.
   years: [2025]
   time_coverage:
@@ -30,6 +31,8 @@ clean:
     sheet_name: "Data"
   required_columns: [anno, fonte, tipo_ufficio, distretto, sede, macromateria, materia, dettaglio, sopravvenuti, definiti_totale]
   validate:
+    # grano: tutte le dimensioni della riga
+    primary_key: [anno, fonte, tipo_ufficio, distretto, sede, macromateria, materia, dettaglio]
     min_rows: 100000
     not_null: [anno, fonte, tipo_ufficio, distretto]
 
@@ -42,6 +45,7 @@ mart:
   validate:
     table_rules:
       mart_summary:
+        required_columns: [anno, livello_aggregazione, distretto, righe, sopravvenuti_totali, definiti_totali, pendenti_finali_totali]
         primary_key: [anno, livello_aggregazione, distretto]
         min_rows: 1
 

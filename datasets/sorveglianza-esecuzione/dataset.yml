@@ -14,6 +14,7 @@ dataset:
   source_id: "giustizia_statistiche"
   tags: [giustizia, penale, sorveglianza, misure-alternative, esecuzione-penale, statistiche-giudiziarie]
   category: giustizia
+  description: "Provvedimenti di sorveglianza in materia di esecuzione penale per anno, tipologia, ufficio, distretto, sede, oggetto e natura della misura (2020-2025)."
   years: [2025]
   time_coverage:
     start_year: 2020
@@ -48,6 +49,8 @@ clean:
     - natura_misura
     - provvedimenti
   validate:
+    # grano: tutte le dimensioni della riga
+    primary_key: [anno, tipologia, tipo_ufficio, distretto, sede, oggetto, natura_misura]
     min_rows: 10000
     not_null:
       - anno
@@ -67,6 +70,7 @@ mart:
   validate:
     table_rules:
       sorveglianza_esecuzione:
+        required_columns: [anno, distretto, tipologia, natura_misura, provvedimenti]
         primary_key: [anno, distretto, tipologia, natura_misura]
         min_rows: 100
 

@@ -12,6 +12,7 @@ dataset:
   source_id: "giustizia_statistiche"
   tags: [giustizia, statistiche-giudiziarie]
   category: giustizia
+  description: "Bersagli delle intercettazioni per anno, tipo di ufficio, distretto e tipologia di intercettazione (2014-2025)."
   years: [2025]
   time_coverage:
     start_year: 2014
@@ -35,6 +36,8 @@ clean:
     sheet_name: "Tutti gli uffici"
   sql: "sql/clean.sql"
   validate:
+    # grano: tutte le dimensioni della riga
+    primary_key: [anno, tipo_ufficio, distretto, tipologia_intercettazione]
     min_rows: 3000
     not_null:
       - anno
@@ -55,6 +58,7 @@ mart:
   validate:
     table_rules:
       intercettazioni:
+        required_columns: [anno, distretto, tipologia_intercettazione, tot_bersagli, n_combinazioni]
         primary_key: ['anno', 'distretto', 'tipologia_intercettazione']
         min_rows: 1
 

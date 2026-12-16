@@ -13,6 +13,7 @@ dataset:
   source_id: "giustizia_statistiche"
   tags: [giustizia, statistiche-giudiziarie]
   category: giustizia
+  description: "Flussi penali per ufficio giudiziario: sopravvenuti, definiti e pendenti finali per anno, tipo di ufficio, sezione, distretto e sede (2014-2025)."
   years: [2025]
   time_coverage:
     start_year: 2014
@@ -36,6 +37,8 @@ clean:
     sheet_name: "Data"
   sql: "sql/clean.sql"
   validate:
+    # grano: tutte le dimensioni della riga
+    primary_key: [anno, tipo_ufficio, sezione, distretto, sede]
     min_rows: 15000
     not_null:
       - anno
@@ -60,6 +63,7 @@ mart:
   validate:
     table_rules:
       penale_flussi:
+        required_columns: [anno, tipo_ufficio, distretto, n_combinazioni, tot_sopravvenuti, tot_definiti, tot_pendenti]
         primary_key: ['anno', 'tipo_ufficio', 'distretto']
         min_rows: 1
 

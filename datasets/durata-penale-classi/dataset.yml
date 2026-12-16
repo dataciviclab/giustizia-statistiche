@@ -13,6 +13,7 @@ dataset:
   source_id: "giustizia_statistiche"
   tags: [giustizia, penale, durata, classi-tempo, statistiche-giudiziarie]
   category: giustizia
+  description: "Procedimenti penali definiti per anno, ufficio, distretto, sede, sezione e classe di durata (2014-2025)."
   years: [2025]
   time_coverage:
     start_year: 2014
@@ -38,6 +39,8 @@ clean:
     header: true
   required_columns: [ufficio, distretto, sede, sezione_ufficio, classe_tempo, anno, definiti]
   validate:
+    # grano: tutte le dimensioni della riga
+    primary_key: [ufficio, distretto, sede, sezione_ufficio, classe_tempo, anno]
     min_rows: 40000
     not_null:
       - anno
@@ -56,9 +59,11 @@ mart:
   validate:
     table_rules:
       durata_penale_classi:
+        required_columns: [anno, ufficio, distretto, sede, sezione_ufficio, classe_tempo, definiti]
         primary_key: [anno, ufficio, distretto, sede, sezione_ufficio, classe_tempo]
         min_rows: 40000
       mart_classi_sintesi:
+        required_columns: [anno, distretto, ufficio, classe_tempo, definiti, totale_definiti, quota_pct]
         primary_key: [anno, distretto, ufficio, classe_tempo]
         min_rows: 1000
 

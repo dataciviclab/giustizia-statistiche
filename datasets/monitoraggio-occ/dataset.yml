@@ -14,6 +14,7 @@ dataset:
   source_id: "giustizia_statistiche"
   tags: [giustizia, sovraindebitamento, occ, flussi, statistiche-giudiziarie]
   category: giustizia
+  description: "Procedimenti di sovraindebitamento (OCC) per anno, macro area, distretto e tipologia: pendenti, iscritti, definiti e chiusure (2024-2025)."
   years: [2025]
   time_coverage:
     start_year: 2024
@@ -37,8 +38,10 @@ clean:
     delim: ";"
     encoding: "utf-8"
     header: true
-  required_columns: [anno, macro_area, distretto, tipologia_procedimento, pendenti_iniziali, iscritti, definiti, pendenti_finali]
+  required_columns: [anno, macro_area, distretto, tipologia_procedimento, pendenti_iniziali, iscritti, aperte, definiti, rinuncia, chiuse_per_rinuncia, definiti_istanze_non_ammissibili, definiti_diniego_omologazione, definiti_sentenza_omologazione, definiti_sentenza_ammissione, chiuse_accolte, chiuse_rigettate, pendenti_finali]
   validate:
+    # grano: tutte le dimensioni della riga
+    primary_key: [anno, macro_area, distretto, tipologia_procedimento]
     min_rows: 200
     not_null:
       - anno
@@ -58,9 +61,11 @@ mart:
   validate:
     table_rules:
       monitoraggio_occ:
+        required_columns: [anno, macro_area, distretto, tipologia_procedimento, pendenti_iniziali, iscritti, aperte, definiti, rinuncia, chiuse_per_rinuncia, definiti_istanze_non_ammissibili, definiti_diniego_omologazione, definiti_sentenza_omologazione, definiti_sentenza_ammissione, chiuse_accolte, chiuse_rigettate, pendenti_finali, delta_pendenti, clearance_rate]
         primary_key: [anno, macro_area, distretto, tipologia_procedimento]
         min_rows: 200
       mart_nazionale_trend:
+        required_columns: [anno, tipologia_procedimento, pendenti_iniziali, iscritti, definiti, pendenti_finali, clearance_rate, delta_pendenti_pct]
         primary_key: [anno, tipologia_procedimento]
         min_rows: 8
 

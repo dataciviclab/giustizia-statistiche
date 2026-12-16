@@ -13,6 +13,7 @@ dataset:
   source_id: "giustizia_statistiche"
   tags: [giustizia, civile, durata, siecic, sicid, statistiche-giudiziarie]
   category: giustizia
+  description: "Durata media dei procedimenti civili (SICID e SIECIC) per anno, distretto, sede, registro e materia, con definiti e durata media in giorni (2014-2025)."
   years: [2025]
   time_coverage:
     start_year: 2014
@@ -45,6 +46,8 @@ clean:
   sql: "sql/clean.sql"
   required_columns: [registro, distretto, sede, livello_aggregazione, materia, anno, durata_media_gg]
   validate:
+    # grano: tutte le dimensioni della riga
+    primary_key: [registro, ripartizione, distretto, tipo_ufficio, sede, livello_aggregazione, materia, anno]
     min_rows: 20000
     not_null:
       - registro
@@ -64,10 +67,12 @@ mart:
   validate:
     table_rules:
       durata_civile:
+        required_columns: [anno, registro, distretto, sede, materia, definiti, durata_media_gg]
         # Registro separa i due gradi di merito; livello base = Circondariale
         primary_key: [anno, registro, distretto, sede, materia]
         min_rows: 5000
       mart_nazionale_trend:
+        required_columns: [anno, registro, materia, definiti, durata_media_gg, origine]
         primary_key: [anno, registro, materia]
         min_rows: 100
 
