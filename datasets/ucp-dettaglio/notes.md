@@ -3,7 +3,7 @@
 ## Fonte
 
 - Ministero della Giustizia — DG Statistica, monitoraggio UCP
-- File `UCP_2021_2025_Dettaglio_UCP.csv` (cp1252, ~48 colonne), sanificato da
+- File `UCP_2021_2025_Dettaglio_UCP.csv` (cp1252, 53 colonne), sanificato da
   `prepare_dettaglio.py` (header snake_case e tipi)
 - Copertura: 2021–2025
 
@@ -41,6 +41,6 @@ Una riga = **anno × sede × identificativo UCP**.
 
 ## Quirk
 
-- Il CSV originale ha ~48 colonne; il clean ne seleziona 23.
+- Il CSV originale ha 53 colonne; il clean ne seleziona 23.
 - `descrizione` ha un solo valore distinto in tutto il file: non è una
   dimensione analitica.

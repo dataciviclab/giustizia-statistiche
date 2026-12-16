@@ -11,7 +11,7 @@ Ogni anno i tribunali italiani definiscono centinaia di migliaia di procedimenti
 | Dataset | Righe | Periodo | Contenuto |
 |---|---|---|---|
 | `civile_flussi` | 123.203 | 2014–2025 | Sopravvenuti, definiti, pendenti per ufficio — civile |
-| `monitoraggio_mensile_civile` | 148.127 | 2019–2025 | Iscritti/definiti civili per mese, sede e materia |
+| `monitoraggio_mensile_civile` | 148.127 | 2019–2026 | Iscritti/definiti civili per mese, sede e materia |
 | `giustizia_civile_indicatori` | 76.799 | 2014–2025 | Clearance rate e disposition time civili (SICID/SIECIC) |
 | `durata_penale_classi` | 45.600 | 2014–2025 | Distribuzione procedimenti penali per classe di tempo |
 | `durata_civile` | 21.840 | 2014–2025 | Durata media civile per materia (ordinario + esecuzioni) |

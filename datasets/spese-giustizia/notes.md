@@ -36,7 +36,7 @@ Una riga = **anno × distretto × tipo di spesa × dettaglio tipo spesa**.
 
 ## Quirk
 
-- `distretto` contiene anche aggregati (`NAZIONALE`, `INTERDISTRETTUALE`):
+- `distretto` contiene anche aggregati (`Nazionale`, `Interdistrettuale`):
   non sommarli ai 26 distretti. Dal 2025 la fonte è cambiata
   (Modello 1/A/SG → DATALAKE/SIAMM) e questi aggregati compaiono solo dal 2025:
   non sono totali, sono voci a sé.

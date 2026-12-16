@@ -12,11 +12,11 @@ dataset:
   source_id: "giustizia_statistiche"
   tags: [giustizia, statistiche-giudiziarie]
   category: giustizia
-  description: "Monitoraggio mensile dei flussi civili: iscritti e definiti per anno, mese, fonte, distretto, sede e materia (2019-2025)."
+  description: "Monitoraggio mensile dei flussi civili: iscritti e definiti per anno, mese, fonte, distretto, sede e materia (2019-2026)."
   years: [2025]
   time_coverage:
     start_year: 2019
-    end_year: 2025
+    end_year: 2026
 
 raw:
   output_policy: overwrite

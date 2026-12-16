@@ -608,7 +608,7 @@
     {
       "slug": "monitoraggio_mensile_civile",
       "name": "Monitoraggio Mensile Civile",
-      "description": "Monitoraggio mensile dei flussi civili: iscritti e definiti per anno, mese, fonte, distretto, sede e materia (2019-2025).",
+      "description": "Monitoraggio mensile dei flussi civili: iscritti e definiti per anno, mese, fonte, distretto, sede e materia (2019-2026).",
       "source_id": "giustizia_statistiche",
       "tags": [
         "giustizia",
@@ -617,7 +617,7 @@
       "category": "giustizia",
       "period": {
         "start": 2019,
-        "end": 2025
+        "end": 2026
       },
       "partitions": {
         "2025": 148127

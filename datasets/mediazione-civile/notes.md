@@ -7,7 +7,7 @@
   ogni rilascio): `discover_flussi.py` trova il file corrente e lo salva come
   `raw_input.csv`
 - Lo script raw richiede `TOOLKIT_ALLOW_SCRIPT_SOURCE=1`
-- Copertura: 2024-S1 → 2026-S1
+- Copertura: dal 1° semestre 2024 al 1° semestre 2026
 
 ## Struttura e grano
 
@@ -16,7 +16,7 @@
 | Righe clean | 8.756 |
 | Colonne | 12 |
 | Anni | 3 (2024–2026) |
-| Semestri | 2 (S1/S2) |
+| Semestri | 2 (`Semestre 1`, `Semestre 2`) |
 | Distretti | 26 |
 | Tipologie di organismo | 4 |
 | Nature della controversia | 22 |

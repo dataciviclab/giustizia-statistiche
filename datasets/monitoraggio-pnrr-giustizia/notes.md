@@ -15,7 +15,7 @@
 | Colonne | 15 |
 | Anni | 8 (2019–2026) |
 | Periodi | 2 (Intero anno, Primo semestre) |
-| Materie | 2 (civile, penale) |
+| Materie | 2 (`Civile`, `Penale`) |
 | Tipi di ufficio | 3 |
 | Distretti | 26 |
 | Sedi | 140 |

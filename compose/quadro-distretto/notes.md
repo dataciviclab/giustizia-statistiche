@@ -35,6 +35,10 @@ del repo via `support` e produce un quadro per distretto (snapshot 2025).
 - PNRR: i target riguardano il **cohort dei vecchi arretrati**, non la
   pendenza totale (`pnrr_cohort_pct_residuo`, `pnrr_sotto_target_2026`).
 - Spese: escluse le righe Nazionale/Interdistrettuale.
+- Penale: la riga con `distretto` nullo di `penale_flussi` è la Corte Suprema
+  di Cassazione (2025: 43.904 sopravvenuti, 40.815 definiti, 13.619 pendenti),
+  esclusa dal quadro distrettuale. La somma dei 26 distretti è quindi inferiore
+  al totale clean dell'anno di quella voce.
 - Sorveglianza: `sorv_stock_alternative` filtra `natura_misura='alternativa'`;
   `sorv_revoca_pct` = revocate / concesse (flusso annuo, non stock).
 
