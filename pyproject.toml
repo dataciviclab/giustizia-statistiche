@@ -40,3 +40,10 @@ Home = "https://github.com/dataciviclab/giustizia-statistiche"
 
 [tool.toolkit.extends]
 source_id = "giustizia_statistiche"
+
+[tool.pytest.ini_options]
+markers = [
+    "smoke: test di compilazione/smoke",
+    "contract: contratto pubblico di loader e data layer",
+    "policy: regola Lab da non regredire",
+]

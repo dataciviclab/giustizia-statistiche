@@ -41,5 +41,6 @@ jobs:
       - uses: dataciviclab/.github/actions/python-setup@main
         with:
           install-extras: "dev"
+          extra-requirements: "dashboard/requirements.txt"
       - name: pytest
         run: python -m pytest dashboard/tests/ -q
