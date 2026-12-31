@@ -1,8 +1,8 @@
 """Fonti dati per il Cruscotto Giustizia.
 
 Wrappa lab_connectors.duckdb.queries con @st.cache_data.
-Anni derivati dal registry del repo; dati letti da GCS
-(bucket clean/mart, prefix `giustizia-statistiche/`).
+Anni derivati dal registry del repo; dati letti dai MART su GCS
+(prefix `giustizia-statistiche/`). Solo la pagina SQL legge il clean.
 """
 
 from __future__ import annotations
@@ -17,7 +17,6 @@ from lab_connectors.duckdb.queries import (
     detect_local_root,
     load_mart_all_years as _load_mart_all_years,
     load_mart_table as _load_mart_table,
-    query_clean as _query_clean,
 )
 from lab_connectors.formatters import fmt_eur, fmt_num, fmt_pct  # noqa: F401  (re-export)
 
@@ -60,16 +59,6 @@ def load_mart_years(slug: str, table: str, years: list[int]):
     return _load_mart_all_years(slug, table, years, prefix=PREFIX, local_root=LOCAL_ROOT)
 
 
-def query_on(slug: str, sql: str, years: list[int]):
-    """SQL sul clean layer di un dataset (cached via load, qui no-cache wrapper)."""
-    return _cached_query(slug, sql, tuple(years))
-
-
-@st.cache_data(ttl=3600, show_spinner=False)
-def _cached_query(slug: str, sql: str, years: tuple[int, ...]):
-    return _query_clean(slug, sql, list(years), prefix=PREFIX, local_root=LOCAL_ROOT)
-
-
 # -- Loader tematici ---------------------------------------------------------
 
 
@@ -85,22 +74,44 @@ def load_nazionale(year: int = QUADRO_YEAR) -> pd.DataFrame:
 
 @st.cache_data(ttl=3600, show_spinner=False)
 def load_flussi_trend(slug: str, distretto: str | None = None) -> pd.DataFrame:
-    """Serie storica iscritti/definiti/pendenti dal clean (snapshot partition)."""
-    year = PNRR_YEAR if slug == "monitoraggio_pnrr_giustizia" else QUADRO_YEAR
-    where = f"WHERE distretto = '{distretto}'" if distretto else ""
-    sql = f"""
-        SELECT anno,
-               SUM(sopravvenuti) AS sopravvenuti,
-               SUM(definiti_totale) AS definiti,
-               SUM(pendenti_finali) AS pendenti
-        FROM clean_input
-        {where}
-        GROUP BY anno
-        ORDER BY anno
-    """
+    """Serie storica iscritti/definiti/pendenti dai MART dei flussi."""
+    if slug == "civile_flussi":
+        df = load_mart("civile_flussi", "mart_summary", QUADRO_YEAR)
+        if distretto:
+            df = df[
+                (df["livello_aggregazione"] == "distretto")
+                & (df["distretto"] == distretto)
+            ]
+        else:
+            df = df[df["livello_aggregazione"] == "nazionale"]
+        out = df[
+            ["anno", "sopravvenuti_totali", "definiti_totali", "pendenti_finali_totali"]
+        ].rename(
+            columns={
+                "sopravvenuti_totali": "sopravvenuti",
+                "definiti_totali": "definiti",
+                "pendenti_finali_totali": "pendenti",
+            }
+        )
+        return out.sort_values("anno").reset_index(drop=True)
+
     if slug == "penale_flussi":
-        sql = sql.replace("definiti_totale", "definiti_totale")
-    return query_on(slug, sql, [year])
+        df = load_mart("penale_flussi", "penale_flussi", QUADRO_YEAR)
+        if distretto:
+            df = df[df["distretto"] == distretto]
+        out = (
+            df.groupby("anno", as_index=False)
+            .agg(
+                sopravvenuti=("tot_sopravvenuti", "sum"),
+                definiti=("tot_definiti", "sum"),
+                pendenti=("tot_pendenti", "sum"),
+            )
+            .sort_values("anno")
+            .reset_index(drop=True)
+        )
+        return out
+
+    raise ValueError(f"slug flussi non supportato: {slug}")
 
 
 @st.cache_data(ttl=3600, show_spinner=False)
