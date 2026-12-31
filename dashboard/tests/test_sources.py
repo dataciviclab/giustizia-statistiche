@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib
 import sys
 from pathlib import Path
 
@@ -10,8 +11,7 @@ import pytest
 
 DASHBOARD = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(DASHBOARD))
-
-import sources  # noqa: E402
+sources = importlib.import_module("sources")
 
 
 def _reset_cache() -> None:
