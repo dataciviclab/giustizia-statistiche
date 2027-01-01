@@ -1,8 +1,8 @@
 # Candidate: mediazione-civile (issue #4)
 # Fonte: Ministero della Giustizia - DG Statistica
-# URL pagina: https://datiestatistiche.giustizia.it/page/it/rilevazioni_civili?contentId=TGN15023
-# File: Mediazione_semestrale_*_Flussi.csv — URL ROTANTE (il nome cambia a ogni
-#       aggiornamento semestrale) → script di discovery discover_flussi.py.
+# File: Mediazione_semestrale_*_Flussi.csv — URL diretto (http_file).
+#       Il nome include il periodo: aggiornare l'URL a ogni rilascio semestrale
+#       (la vecchia pagina di discovery è 404 dopo la migrazione del sito).
 # Copertura: 2024-S1 → 2026-S1.
 # NOTA: il file ha anche Organismi/Categoria/Durata/Assistenza (altri CSV,
 #       grani diversi) — non inclusi in v0.
@@ -24,10 +24,10 @@ dataset:
 raw:
   output_policy: overwrite
   sources:
-    - type: script
+    - name: mediazione_flussi
+      type: http_file
       args:
-        command: "python scripts/discover_flussi.py --output raw_input.csv"
-        output: "raw_input.csv"
+        url: "https://datiestatistiche.giustizia.it/cmsresources/cms/documents/Mediazione_semestrale_2024Primo_semestre_2026_Flussi.csv"
         filename: "raw_input.csv"
       primary: true
 
