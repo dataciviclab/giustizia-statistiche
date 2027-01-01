@@ -3,10 +3,11 @@
 ## Fonte
 
 - Ministero della Giustizia — DG Statistica, rilevazione semestrale mediazione
-- File `Mediazione_semestrale_*_Flussi.csv`, URL **rotante** (il nome cambia a
-  ogni rilascio): `discover_flussi.py` trova il file corrente e lo salva come
-  `raw_input.csv`
-- Lo script raw richiede `TOOLKIT_ALLOW_SCRIPT_SOURCE=1`
+- File `Mediazione_semestrale_*_Flussi.csv` scaricato via `http_file` diretto
+  come `raw_input.csv`
+- Il nome del file include il periodo: l'URL nel `dataset.yml` va aggiornato a
+  ogni rilascio semestrale (la vecchia pagina di discovery è 404 dopo la
+  migrazione del sito)
 - Copertura: dal 1° semestre 2024 al 1° semestre 2026
 
 ## Struttura e grano
@@ -40,8 +41,8 @@ Una riga = **anno × semestre × distretto × tipologia organismo × natura**.
 
 ## Quirk
 
-- **URL rotante**: non fissare l'URL nel config; lo script di discovery è la
-  fonte del raw.
+- **URL rotante**: il nome file contiene il periodo; aggiornare l'URL nel
+  config a ogni rilascio semestrale.
 - Il portale pubblica altri CSV con grani diversi (Organismi, Categoria,
   Durata, Assistenza): non sono inclusi in questo dataset.
 - I flussi sono semestrali, non annuali: non aggregare due semestri senza

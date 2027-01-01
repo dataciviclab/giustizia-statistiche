@@ -5,8 +5,7 @@ Procedimenti di mediazione civile per distretto, tipologia di organismo e natura
 ## Dati
 
 - **Fonte**: Ministero della Giustizia — DG Statistica
-- **File**: `Mediazione_semestrale_*_Flussi.csv` (`;`) — **URL rotante**
-- **Discovery**: `scripts/discover_flussi.py` risolve l'URL corrente dalla pagina [Rilevazioni civili](https://datiestatistiche.giustizia.it/page/it/rilevazioni_civili?contentId=TGN15023)
+- **File**: `Mediazione_semestrale_*_Flussi.csv` (`;`) — URL diretto (`http_file`); il nome include il periodo, aggiornare l'URL a ogni rilascio semestrale
 - **Copertura**: 2024-S1 → 2026-S1 (5 semestri)
 - **Grano**: anno × semestre × distretto × tipologia_organismo × natura (~8.8k righe)
 - **Tipologie organismo**: Camera di Commercio, Ordine Avvocati, Altri ordini professionali, Organismi privati
@@ -15,7 +14,7 @@ Procedimenti di mediazione civile per distretto, tipologia di organismo e natura
 ## Caveat
 
 - Aggiornamento **semestrale** — non confrontabile 1:1 con le serie annuali degli altri dataset; usare `semestre` nei filtri
-- Il nome del file cambia a ogni update: lo script di discovery risolve l'URL, ma se il Ministero rinomina il pattern regex va aggiornato
+- Il nome del file cambia a ogni update: l'URL nel `dataset.yml` va aggiornato a ogni rilascio semestrale (la vecchia pagina di discovery è 404 dopo la migrazione del sito)
 - Tasso di accordo = accordi raggiunti / (raggiunti + non raggiunti), cioè sulle sole mediazioni con aderente comparso
 - Altre statistiche mediazione (Organismi, Categoria, Durata, Assistenza) sono CSV separati con grani diversi — non inclusi in v0
 

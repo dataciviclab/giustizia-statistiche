@@ -1,5 +1,5 @@
 -- clean.sql: Mediazione civile — flussi semestrali per organismo e natura.
--- CSV scaricato dallo script discover_flussi.py (URL rotante risolto dalla pagina).
+-- CSV scaricato via http_file (URL diretto; aggiornare a ogni rilascio semestrale).
 -- Distretto UPPERCASE in fonte → CASE title-case (stesso canone degli altri dataset;
 -- dominio = i 26 distretti, nessun aggregato nazionale in questo file).
 
